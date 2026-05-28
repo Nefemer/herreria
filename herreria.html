@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herrería San Ignacio – Trabajo en Hierro artesanal a Medida</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Variables ───────────────────────────────────────────── */
+    :root {
+      --negro:    #0f0f0f;
+      --carbon:   #1a1a1a;
+      --acero:    #2c2c2c;
+      --gris:     #4a4a4a;
+      --plata:    #9a9a9a;
+      --claro:    #f0ece4;
+      --crema:    #faf7f2;
+      --naranja:  #4a52c7;
+      --naranja2: #12175a;
+      --dorado:   #2b0f61;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--crema);
+      color: var(--negro);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── TOP BAR ─────────────────────────────────────────────── */
+    .topbar {
+      background: var(--negro);
+      color: var(--plata);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      padding: 0.45rem 1rem;
+    }
+    .topbar a { color: var(--plata); transition: color .2s; }
+    .topbar a:hover { color: var(--naranja); }
+    .topbar span { color: var(--gris); }
+
+    /* ── HEADER NAV ────────────────────────────────────────── */
+    header {
+      background: var(--carbon);
+      border-bottom: 3px solid var(--naranja);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      height: 68px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .logo-nombre {
+      font-family: 'Grenze Gotisch', cursive;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.4rem;
+      color: var(--claro);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .logo-sub {
+      font-family: 'Source Serif 4', serif;
+      font-style: italic;
+      font-size: 0.72rem;
+      color: var(--naranja);
+      letter-spacing: 0.1em;
+    }
+
+    /* ic martillo SVG inline */
+    .logo-icon {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0;
+    }
+    nav ul li a {
+      display: block;
+      padding: 0 1.1rem;
+      height: 68px;
+      line-height: 68px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--plata);
+      transition: color .2s, background .2s;
+    }
+    nav ul li a:hover,
+    nav ul li a.activo {
+      color: var(--claro);
+      background: rgba(212,80,10,0.18);
+    }
+    .nav-cta a {
+      background: var(--naranja) !important;
+      color: var(--claro) !important;
+      padding: 0 1.4rem !important;
+    }
+    .nav-cta a:hover { background: var(--naranja2) !important; }
+
+    /* ── HERO BANNER ─────────────────────────────────────────── */
+    .hero {
+  position: relative;
+  overflow: hidden;
+  height: 420px;
+  background: var(--negro);
+}
+.hero-fotos {
+  display: flex;
+  height: 100%;
+}
+.hero-fotos img {
+  width: 33.33%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+    /* Chispas decorativas */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--naranja), var(--dorado), var(--naranja), transparent);
+    }
+
+    .hero-contenido {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--naranja);
+    }
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      color: var(--claro);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+      max-width: 640px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--naranja);
+    }
+    .hero p {
+      color: var(--plata);
+      font-size: 1.05rem;
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 1.6rem;
+    }
+    .btn-hero {
+      display: inline-block;
+      background: var(--naranja);
+      color: var(--claro);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.7rem 2rem;
+      transition: background .2s, transform .15s;
+      align-self: flex-start;
+    }
+    .btn-hero:hover { background: var(--naranja2); transform: translateY(-2px); }
+
+    /* Decoración lateral hero */
+    .hero-deco {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.07;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ── SERVICIOS (tiras) ───────────────────────────────────── */
+    .servicios-strip {
+      background: var(--acero);
+      padding: 1.2rem 1rem;
+    }
+    .servicios-strip-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .srv-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--claro);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .srv-icon {
+      width: 20px;
+      height: 20px;
+      fill: var(--naranja);
+      flex-shrink: 0;
+    }
+
+    /* ── SECCIÓN PRINCIPAL (info + formulario) ───────────────── */
+    .main-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Columna izquierda: quiénes somos */
+    .info-col h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--negro);
+      margin-bottom: 0.4rem;
+      position: relative;
+      padding-bottom: 0.6rem;
+    }
+    .info-col h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 40px; height: 3px;
+      background: var(--naranja);
+    }
+    .info-col p {
+      margin-top: 1rem;
+      line-height: 1.75;
+      color: var(--gris);
+      font-size: 0.97rem;
+    }
+
+    .trabajos-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .trabajo-card {
+      background: var(--carbon);
+      padding: 1.2rem 1.1rem;
+      border-left: 3px solid var(--naranja);
+      transition: border-color .2s;
+    }
+    .trabajo-card:hover { border-color: var(--dorado); }
+    .trabajo-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--claro);
+      margin-bottom: 0.4rem;
+    }
+    .trabajo-card p {
+      font-size: 0.82rem;
+      color: var(--plata);
+      line-height: 1.5;
+      margin-top: 0 !important;
+    }
+
+    /* Columna derecha: formulario */
+    .form-col {
+      position: sticky;
+      top: 90px;
+    }
+
+    .form-box {
+      background: var(--negro);
+      border-top: 4px solid var(--naranja);
+      padding: 2rem 1.8rem 2.2rem;
+    }
+
+    .form-box h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--claro);
+      margin-bottom: 0.25rem;
+    }
+    .form-box .form-sub {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--plata);
+      margin-bottom: 1.6rem;
+    }
+
+    .campo {
+      margin-bottom: 1.1rem;
+    }
+    .campo label {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--plata);
+      margin-bottom: 0.35rem;
+    }
+    .campo label span { color: var(--naranja); }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      width: 100%;
+      background: var(--acero);
+      border: 1px solid var(--gris);
+      color: var(--claro);
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.9rem;
+      padding: 0.6rem 0.8rem;
+      outline: none;
+      transition: border-color .2s;
+      appearance: none;
+    }
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+      border-color: var(--naranja);
+    }
+    .campo textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .campo select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a9a9a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.8rem center;
+      padding-right: 2rem;
+    }
+
+    .campo-fila {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .btn-presupuesto {
+      display: block;
+      width: 100%;
+      background: var(--naranja);
+      color: var(--claro);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.85rem;
+      border: none;
+      cursor: pointer;
+      margin-top: 1.6rem;
+      transition: background .2s, transform .15s;
+    }
+    .btn-presupuesto:hover {
+      background: var(--naranja2);
+      transform: translateY(-1px);
+    }
+
+    .form-nota {
+      margin-top: 0.9rem;
+      font-size: 0.75rem;
+      color: var(--gris);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ── VENTAJAS (iconos) ───────────────────────────────────── */
+    .ventajas {
+      background: var(--claro);
+      border-top: 1px solid #ddd;
+      border-bottom: 1px solid #ddd;
+      padding: 2.4rem 1.5rem;
+    }
+    .ventajas-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .ventaja h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--negro);
+      margin-bottom: 0.3rem;
+    }
+    .ventaja p {
+      font-size: 0.8rem;
+      color: var(--gris);
+      line-height: 1.5;
+    }
+    .ventaja-icono {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 0.7rem;
+      fill: none;
+      stroke: var(--naranja);
+      stroke-width: 1.5;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      background: var(--negro);
+      color: var(--plata);
+      padding: 2.5rem 1.5rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--acero);
+    }
+    .footer-marca .logo-nombre { font-size: 1.2rem; }
+    .footer-marca p {
+      margin-top: 0.7rem;
+      font-size: 0.83rem;
+      line-height: 1.65;
+      color: var(--gris);
+      max-width: 280px;
+    }
+    .footer-col h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 0.9rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      font-size: 0.83rem;
+      color: var(--gris);
+      margin-bottom: 0.4rem;
+      line-height: 1.5;
+    }
+    .footer-col ul li a { color: var(--gris); transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--naranja); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 1rem auto 0;
+      font-size: 0.75rem;
+      color: var(--acero);
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .main-wrap {
+        grid-template-columns: 1fr;
+      }
+      .form-col { position: static; }
+      .ventajas-inner { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-marca { grid-column: 1 / -1; }
+      .hero-deco { display: none; }
+    }
+    @media (max-width: 560px) {
+      .topbar { display: none; }
+      nav ul li a { padding: 0 0.6rem; font-size: 0.75rem; }
+      .trabajos-grid { grid-template-columns: 1fr; }
+      .campo-fila { grid-template-columns: 1fr; }
+      .ventajas-inner { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    .hero-contenido {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span>📞 +54 9 342 529-9899</span>
+    <span>|</span>
+    <a href="https://wa.me/5493425299899">📱 WhatsApp: +54 9 342 529-9899</a>
+    <span>|</span>
+    <span>✉ nicolasmantarasinv@gmail.com</span>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-nombre">
+  <img src="logo.png" alt="Herrería San Ignacio" height="40"> Herrería San Ignacio
+</span>
+        <span class="logo-sub">Trabajo en hierro a medida</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#" class="activo">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li class="nav-cta"><a href="#presupuesto">Pedir Presupuesto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+  <div class="hero-fotos">
+    <img src="yunque.jpg" alt="Trabajo 1">
+    <img src="herrero.jpg" alt="Trabajo 2">
+    <img src="amoladora.jpg" alt="Trabajo 3">
+  </div>
+  <div class="hero-contenido">
+    <div class="hero-tag">Herrería artesanal &amp; estructural</div>
+    <h1>Hierro forjado<br><em>a tu medida</em></h1>
+    <p>Fabricamos rejas, portones, escaleras, muebles de hierro y toda carpintería metálica con la precisión y el oficio de más de 20 años de experiencia.</p>
+    <a href="#presupuesto" class="btn-hero">Solicitar Presupuesto →</a>
+  </div>
+</section>
+
+  <!-- STRIP DE SERVICIOS -->
+  <div class="servicios-strip">
+    <div class="servicios-strip-inner">
+      <div class="srv-item">
+        <svg class="srv-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Portones &amp; Rejas
+      </div>
+      <div class="srv-item">
+        <svg class="srv-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        Escaleras
+      </div>
+      <div class="srv-item">
+        <svg class="srv-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
+          <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+        </svg>
+        Muebles de Hierro
+      </div>
+      <div class="srv-item">
+        <svg class="srv-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Entregas en tiempo
+      </div>
+      <div class="srv-item">
+        <svg class="srv-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Garantía de fábrica
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT: INFO + FORMULARIO -->
+  <section class="main-wrap" id="nosotros">
+
+    <!-- COLUMNA IZQUIERDA: quiénes somos + trabajos -->
+    <div class="info-col" id="servicios">
+      <h2>Herrería de Obra y Artística</h2>
+      <p>
+        En Herrería San Ignacio trabajamos cada pieza con el cuidado y la dedicación del oficio de siempre.
+        Atendemos tanto proyectos residenciales como comerciales e industriales, desde una reja sencilla
+        hasta una estructura completa de hierro. Utilizamos materiales de primera calidad y respetamos
+        siempre el diseño y las necesidades de nuestros clientes.
+      </p>
+      <p>
+        Nuestro taller cuenta con personal especializado en corte, plegado y soldadura, con capacidad para
+        trabajar chapa, caño cuadrado y redondo, metal desplegable e inoxidable. Todos nuestros trabajos
+        salen con terminación prolija y pintura antióxido.
+      </p>
+
+      <div class="trabajos-grid">
+        <div class="trabajo-card">
+          <h3>Portones &amp; Puertas</h3>
+          <p>Levadizos, corredizos y batientes, manuales o con automatismo. Medidas a pedido.</p>
+        </div>
+        <div class="trabajo-card">
+          <h3>Rejas &amp; Cercos</h3>
+          <p>Rejas de ventana, cercos para piletas, balcones y protecciones exteriores con diseño personalizado.</p>
+        </div>
+        <div class="trabajo-card">
+          <h3>Escaleras &amp; Barandas</h3>
+          <p>Escaleras rectas, en L o caracol con barandas artísticas en hierro forjado o caño.</p>
+        </div>
+        <div class="trabajo-card">
+          <h3>Muebles &amp; Objetos</h3>
+          <p>Bancos, mesas, mesitas, sillas, estanterías y objetos decorativos hechos a mano en hierro.</p>
+        </div>
+        <div class="trabajo-card">
+          <h3>Corte &amp; Plegado</h3>
+          <p>Servicio de corte y plegado de chapas hasta 3000 mm. Trabajos sobre plano a medida.</p>
+        </div>
+        <div class="trabajo-card">
+          <h3>Estructuras Metálicas</h3>
+          <p>Tinglados, techos, columnas y estructuras para construcción residencial e industrial.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: FORMULARIO -->
+    <div class="form-col" id="presupuesto">
+      <div class="form-box">
+        <h2>Solicitá tu presupuesto</h2>
+        <p class="form-sub">Describinos lo que necesitás y te respondemos a la brevedad.</p>
+
+        <div class="campo campo-fila">
+          <div>
+            <label>Nombre <span>*</span></label>
+            <input type="text" placeholder="Tu nombre" />
+          </div>
+          <div>
+            <label>Teléfono <span>*</span></label>
+            <input type="tel" placeholder="11 1234-5678" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="tu@email.com" />
+        </div>
+
+        <div class="campo">
+          <label>Tipo de trabajo <span>*</span></label>
+          <select>
+            <option value="" disabled selected>Seleccioná una categoría…</option>
+            <option>Portón o puerta</option>
+            <option>Rejas / cercos</option>
+            <option>Escalera o baranda</option>
+            <option>Mueble o objeto decorativo</option>
+            <option>Corte y plegado de chapas</option>
+            <option>Estructura metálica</option>
+            <option>Otro (describir abajo)</option>
+          </select>
+        </div>
+
+        <div class="campo campo-fila">
+          <div>
+            <label>Medidas aproximadas</label>
+            <input type="text" placeholder="Ej: 2,50 × 2,00 m" />
+          </div>
+          <div>
+            <label>Zona / localidad</label>
+            <input type="text" placeholder="Ej: Caballito, CABA" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Descripción del trabajo <span>*</span></label>
+          <textarea placeholder="Contanos lo que querés fabricar: tipo de material, diseño, detalles especiales, si tenés planos o fotos de referencia, etc."></textarea>
+        </div>
+
+        <div class="campo">
+          <label>¿Cómo prefiere que lo contactemos?</label>
+          <select>
+            <option>WhatsApp</option>
+            <option>Llamada telefónica</option>
+            <option>Correo electrónico</option>
+          </select>
+        </div>
+
+        <button class="btn-presupuesto">Enviar Consulta →</button>
+        <p class="form-nota">Respondemos a la brevedad.<br>Sin compromiso — el presupuesto es gratuito.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- VENTAJAS -->
+  <section class="ventajas">
+    <div class="ventajas-inner">
+      <div class="ventaja">
+        <svg class="ventaja-icono" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        <h3>Entrega en término</h3>
+        <p>Cumplimos los plazos acordados con fletes propios o del cliente.</p>
+      </div>
+      <div class="ventaja">
+        <svg class="ventaja-icono" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h3>Garantía ante cualquier inconveniente.</h3>
+        <p>Garantizamos nuestros trabajos contra defectos de fabricación.</p>
+      </div>
+      <div class="ventaja">
+        <svg class="ventaja-icono" viewBox="0 0 24 24">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <h3>Materiales de 1ª calidad</h3>
+        <p>Trabajamos con chapas y perfiles certificados de proveedores reconocidos.</p>
+      </div>
+      <div class="ventaja">
+        <svg class="ventaja-icono" viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+        <h3>Atención personalizada</h3>
+        <p>Cada trabajo es único: respetamos el diseño y la idea del cliente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-marca">
+        <span class="logo-nombre" style="color:var(--claro)">
+  <img src="logo.png" alt="Herrería San Ignacio" height="40"> Herrería San Ignacio
+</span>
+        <p>Empresa familiar especializada en herrería de obra y artística con más de 20 años en el oficio. Trabajamos cada pieza con la dedicación del artesano y la precisión del profesional.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li>Portones y puertas</li>
+          <li>Rejas y cercos</li>
+          <li>Escaleras y barandas</li>
+          <li>Muebles de hierro</li>
+          <li>Corte y plegado</li>
+          <li>Estructuras metálicas</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+543425299899">📞 +54 9 342 529-9899</a></li>
+          <li><a href="https://wa.me/543425299899">📱 WhatsApp</a></li>
+          <li><a href="mailto:nicolasmantarasinv@gmail.com">✉ nicolasmantarasinv@gmail.com</a></li>
+          <li style="margin-top:0.6rem; color: var(--gris);">Lunes a Viernes 8 a 15 hs</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Herrería San Ignacio — Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>
