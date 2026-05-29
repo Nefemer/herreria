@@ -33,17 +33,18 @@
 
     /* ── TOP BAR ─────────────────────────────────────────────── */
     .topbar {
-      background: var(--negro);
-      color: var(--plata);
-      font-family: 'Oswald', sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 2rem;
-      padding: 0.45rem 1rem;
-    }
+  background: var(--negro);
+  color: var(--plata);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+}
     .topbar a { color: var(--plata); transition: color .2s; }
     .topbar a:hover { color: var(--naranja); }
     .topbar span { color: var(--gris); }
@@ -58,14 +59,18 @@
     }
 
     .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.5rem;
-      height: 68px;
-    }
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  height: auto;
+  min-height: 68px;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+}
 
     .logo {
       display: flex;
@@ -539,7 +544,17 @@
       .hero-deco { display: none; }
     }
     @media (max-width: 560px) {
-      .topbar { display: none; }
+      .topbar {
+      font-size: 0.68rem;
+      gap: 0.3rem;
+     }
+      nav ul li a {
+      padding: 0 0.4rem;
+      font-size: 0.7rem;
+     }
+      .logo-nombre {
+     font-size: 1rem;
+}
       nav ul li a { padding: 0 0.6rem; font-size: 0.75rem; }
       .trabajos-grid { grid-template-columns: 1fr; }
       .campo-fila { grid-template-columns: 1fr; }
